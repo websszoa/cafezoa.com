@@ -164,7 +164,6 @@ export function CafeCard({
         )}
         {/* 개발은 로컬 public, 배포는 GitHub 주소에서 이미지를 직접 불러온다. */}
         <Image
-          unoptimized
           src={image}
           alt={`${name} 전경`}
           fill

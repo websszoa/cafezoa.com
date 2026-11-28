@@ -77,7 +77,6 @@ export function DetailGalleryImage({ src, alt }: { src: string; alt: string }) {
       )}
       {/* 개발은 로컬 public, 배포는 GitHub 주소에서 이미지를 직접 불러온다. */}
       <Image
-        unoptimized
         src={src}
         alt={alt}
         fill

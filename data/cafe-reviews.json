@@ -3127,5 +3127,97 @@
         "url": "https://www.make2t.kr/2026/11/rausik-hoengseong-mostseokmun-free-garden.html"
       }
     }
+  },
+  "tim-hortons-banff-town-seongsu": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "호수와 암석, 빨간 카누와 나무다리로 꾸민 입구, 원목 오두막 좌석까지 캐나다 밴프 마을에 온 듯한 분위기라 '직접 와보니 너무 좋다'는 반응이 많아요.",
+        "tags": [
+          "밴프 콘셉트",
+          "인테리어",
+          "포토존"
+        ],
+        "source_ids": [
+          "th-consumer",
+          "th-econo",
+          "th-kuki"
+        ]
+      },
+      {
+        "text": "장작 화덕에서 굽는 몬트리올식 베이글은 겉은 바삭하고 속은 쫄깃하다는 평이고, 도넛과 나나이모바 같은 캐나다 디저트도 맛있다는 후기가 있어요.",
+        "tags": [
+          "화덕 베이글",
+          "도넛",
+          "디저트"
+        ],
+        "source_ids": [
+          "th-mydaily",
+          "th-consumer"
+        ]
+      },
+      {
+        "text": "성수점 전용 메뉴가 50종에 달하고, 메이플 원두 등 블랙커피 4종을 향을 맡아 보며 골라 마실 수 있어 기존 팀홀튼보다 선택 폭이 넓어요.",
+        "tags": [
+          "한정 메뉴",
+          "블랙커피"
+        ],
+        "source_ids": [
+          "th-kuki",
+          "th-econo",
+          "th-mydaily"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "오픈 직후부터 인기가 높아 평일에도 평균 30분, 주말엔 1시간가량 입장 대기가 있었다는 현장 후기가 있어요.",
+        "tags": [
+          "웨이팅",
+          "혼잡"
+        ],
+        "source_ids": [
+          "th-consumer"
+        ]
+      },
+      {
+        "text": "앱 스마트오더와 세트 할인이 적용되지 않아 모든 손님이 현장에서 줄을 서 주문해야 하고, 주문 줄도 길어요.",
+        "tags": [
+          "주문",
+          "대기"
+        ],
+        "source_ids": [
+          "th-consumer"
+        ]
+      },
+      {
+        "text": "랍스터롤은 오후 1시 무렵 품절되고 화덕 베이글과 도넛도 진열 직후 빠르게 소진돼요. 루프탑은 추운 날엔 이용하기 어려워요.",
+        "tags": [
+          "품절",
+          "루프탑"
+        ],
+        "source_ids": [
+          "th-consumer"
+        ]
+      }
+    ],
+    "sources": {
+      "th-consumer": {
+        "label": "가치소비뉴스 · 개점 16일 현장 취재",
+        "url": "https://www.consumerwide.com/news/articleView.html?idxno=67419"
+      },
+      "th-econo": {
+        "label": "이코노믹리뷰 · 가보고서",
+        "url": "https://www.econovill.com/news/articleView.html?idxno=755356"
+      },
+      "th-mydaily": {
+        "label": "마이데일리 · 현장 기사",
+        "url": "https://www.mydaily.co.kr/page/view/2026102913012110822"
+      },
+      "th-kuki": {
+        "label": "쿠키뉴스 · 현장 기사",
+        "url": "https://www.kukinews.com/article/view/kuk202610290178"
+      }
+    }
   }
 }

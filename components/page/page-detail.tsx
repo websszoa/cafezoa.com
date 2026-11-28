@@ -246,7 +246,6 @@ export function PageDetail({ slug }: { slug: string }) {
       <section className="relative isolate min-h-[52vh] overflow-hidden bg-bark text-white">
         {/* 개발은 로컬 public, 배포는 GitHub 주소에서 이미지를 직접 불러온다. */}
         <Image
-          unoptimized
           src={getCafeCoverUrl(slug)}
           alt={`${cafe.name} 대표 전경 (${regionLabel})`}
           fill

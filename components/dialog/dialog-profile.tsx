@@ -179,7 +179,6 @@ export function DialogProfile({
             {profile?.avatar_url ? (
               // 구글 프로필 사진. Next 이미지 최적화를 거치지 않고 바로 불러온다.
               <Image
-                unoptimized
                 src={profile.avatar_url}
                 alt=""
                 fill
