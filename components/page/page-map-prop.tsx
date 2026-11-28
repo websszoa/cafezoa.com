@@ -14,6 +14,11 @@ import { APP_IMAGE_BASE_URL } from "@/lib/constants";
 import { introLinks } from "@/lib/menu";
 import { distanceBetween } from "@/lib/utils";
 import {
+  NEW_CAFE_LABEL,
+  formatRating,
+  isNewCafeRating,
+} from "@/lib/rating-format";
+import {
   ArrowRight,
   ChevronDown,
   Coffee,
@@ -130,7 +135,12 @@ export function getMarkerContent(
   }: Pick<MapListCafe, "slug" | "name" | "naverRating">,
   { link = true }: { link?: boolean } = {},
 ) {
-  const ratingBadge = naverRating !== null ? `★ ${naverRating.toFixed(2)}` : "";
+  const ratingBadge =
+    naverRating === null
+      ? ""
+      : isNewCafeRating(naverRating)
+        ? NEW_CAFE_LABEL
+        : `★ ${naverRating.toFixed(2)}`;
   const pillStyle =
     "position:absolute;top:18px;left:50%;height:34px;min-width:max-content;border:2px solid var(--color-bark);border-radius:999px;background:var(--color-leaf);padding:0 14px;color:var(--color-bark);font-family:inherit;font-size:12px;font-weight:800;line-height:30px;text-align:center;text-decoration:none;white-space:nowrap;transform:translateX(-50%);cursor:pointer;pointer-events:auto;";
   const pill = link
@@ -948,9 +958,11 @@ export function MapCafeListDrawer() {
                               aria-hidden="true"
                               className="size-3.5 fill-autumn text-autumn"
                             />
-                            {(sort === "google"
-                              ? cafe.googleRating
-                              : cafe.naverRating)!.toFixed(2)}
+                            {formatRating(
+                              (sort === "google"
+                                ? cafe.googleRating
+                                : cafe.naverRating)!,
+                            )}
                           </span>
                         )
                       )}
@@ -1164,7 +1176,9 @@ function MapCafeDrawerBody({ cafe }: { cafe: MapListCafe }) {
             {cafe.naverRating !== null && (
               <span className="flex items-center justify-center gap-1 rounded-full bg-autumn px-2.5 py-1.5 text-white">
                 <Star aria-hidden="true" className="size-3 fill-white" />
-                네이버 {cafe.naverRating.toFixed(2)}/{cafe.naverReviewCount}
+                {isNewCafeRating(cafe.naverRating)
+                  ? `네이버 ${NEW_CAFE_LABEL}`
+                  : `네이버 ${cafe.naverRating.toFixed(2)}/${cafe.naverReviewCount}`}
               </span>
             )}
             {cafe.googleRating !== null && (
@@ -1173,7 +1187,9 @@ function MapCafeDrawerBody({ cafe }: { cafe: MapListCafe }) {
                   aria-hidden="true"
                   className="size-3 fill-autumn text-autumn"
                 />
-                구글 {cafe.googleRating.toFixed(2)}/{cafe.googleReviewCount}
+                {isNewCafeRating(cafe.googleRating)
+                  ? `구글 ${NEW_CAFE_LABEL}`
+                  : `구글 ${cafe.googleRating.toFixed(2)}/${cafe.googleReviewCount}`}
               </span>
             )}
           </div>

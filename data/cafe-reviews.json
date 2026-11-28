@@ -1957,5 +1957,1175 @@
         "url": "https://biz.newdaily.co.kr/site/data/html/2024/06/19/2024061900090.html"
       }
     }
+  },
+  "sounds-of-sunset-yeongjongdo": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "바다를 바라보며 턴테이블로 원하는 LP를 골라 들을 수 있는 이색적인 청음 카페로, 애니메이션·K-POP·팝 등 LP 종류와 장르가 다양하다는 평가가 많아요.",
+        "tags": [
+          "LP 청음",
+          "음악",
+          "이색 카페"
+        ],
+        "source_ids": [
+          "sunset-dining",
+          "sunset-polle"
+        ]
+      },
+      {
+        "text": "탁 트인 바다 전망에 노을 질 때 가면 풍경이 더 좋고, 노을빛 조명과 포토존이 많아 사진을 찍고 데이트하기 좋다는 후기가 있어요.",
+        "tags": [
+          "오션뷰",
+          "노을",
+          "데이트"
+        ],
+        "source_ids": [
+          "sunset-dining",
+          "sunset-polle"
+        ]
+      },
+      {
+        "text": "씨사이드파크 공영주차장을 무료로 이용할 수 있어 시간 걱정 없이 머물기 좋고, 평일 저녁에는 손님이 적어 여유로웠다는 의견이 있어요.",
+        "tags": [
+          "무료 주차",
+          "평일",
+          "씨사이드파크"
+        ],
+        "source_ids": [
+          "sunset-dining",
+          "sunset-polle"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "LP 청음은 1인 1만 원 이용권이 따로 필요하고, 시그니처 음료가 9천 원대라 전체 비용이 꽤 든다는 평가가 있어요.",
+        "tags": [
+          "가격",
+          "LP 이용권"
+        ],
+        "source_ids": [
+          "sunset-dining",
+          "sunset-polle"
+        ]
+      },
+      {
+        "text": "주말과 공휴일에는 사람이 많아 LP 이용이 2시간으로 제한되고, 공간이 생각보다 넓지 않다는 후기가 있어요.",
+        "tags": [
+          "혼잡",
+          "이용 시간",
+          "주말"
+        ],
+        "source_ids": [
+          "sunset-dining"
+        ]
+      },
+      {
+        "text": "건물 전용 주차장이 없어 공원 주차장에 세우고 조금 걸어야 하며, 음료와 빵은 비주얼이나 맛이 기대만큼은 아니었다는 의견도 있어요.",
+        "tags": [
+          "주차",
+          "디저트"
+        ],
+        "source_ids": [
+          "sunset-polle"
+        ]
+      }
+    ],
+    "sources": {
+      "sunset-dining": {
+        "label": "다이닝코드 방문자 후기",
+        "url": "https://www.diningcode.com/profile.php?rid=RwBkTApRRGU5"
+      },
+      "sunset-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/15CC5E/%EC%82%AC%EC%9A%B4%EC%A6%88%20%EC%98%A4%EB%B8%8C%20%EC%84%A0%EC%85%8B"
+      }
+    }
+  },
+  "starbucks-daegu-jongno-gotaek": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "100년 된 고택의 서까래와 기둥을 살린 한옥 매장과 넓은 마당 덕분에 도심 속에서 한옥 정취를 느낄 수 있다는 평가가 많아요.",
+        "tags": [
+          "한옥",
+          "정원",
+          "인테리어"
+        ],
+        "source_ids": [
+          "gotaek-polle",
+          "gotaek-dining",
+          "gotaek-davidbro"
+        ]
+      },
+      {
+        "text": "신발을 벗고 들어가는 좌식 별관은 운치가 있어 조용히 머물기 좋고, 야외 정원 좌석도 있어 계절 분위기를 즐기기 좋아요.",
+        "tags": [
+          "좌식 별관",
+          "야외 좌석"
+        ],
+        "source_ids": [
+          "gotaek-polle",
+          "gotaek-davidbro",
+          "gotaek-dining"
+        ]
+      },
+      {
+        "text": "가격은 일반 스타벅스와 같고, 쑥 크림 라떼 같은 한정 음료와 케이크가 맛있었다는 후기가 있어요.",
+        "tags": [
+          "한정 메뉴",
+          "가격"
+        ],
+        "source_ids": [
+          "gotaek-davidbro",
+          "gotaek-polle"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "방문객이 많아 실내 자리가 꽉 차는 경우가 많고, 테이블 간격이 좁아 옆 테이블 대화가 들릴 수 있어요. 오전 일찍 방문하면 비교적 한산해요.",
+        "tags": [
+          "혼잡",
+          "좌석 간격",
+          "소음"
+        ],
+        "source_ids": [
+          "gotaek-polle",
+          "gotaek-dining",
+          "gotaek-davidbro"
+        ]
+      },
+      {
+        "text": "좌식 별관은 신발을 벗어야 하고 테이블이 낮아 허리가 불편한 분에게는 맞지 않으며, 본관은 작은 2인 테이블 위주라 좌석이 생각보다 적어요.",
+        "tags": [
+          "좌식",
+          "좌석"
+        ],
+        "source_ids": [
+          "gotaek-davidbro",
+          "gotaek-polle"
+        ]
+      },
+      {
+        "text": "전용 주차장이 없어 인근 유료 주차장을 이용해야 하고, 맛은 일반 스타벅스와 크게 다르지 않다는 의견도 있어요.",
+        "tags": [
+          "주차",
+          "맛"
+        ],
+        "source_ids": [
+          "gotaek-davidbro",
+          "gotaek-polle",
+          "gotaek-dining"
+        ]
+      }
+    ],
+    "sources": {
+      "gotaek-dining": {
+        "label": "다이닝코드 방문자 후기",
+        "url": "https://www.diningcode.com/profile.php?rid=5nTpJvHrMQrR"
+      },
+      "gotaek-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/1Ha1Pz/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4"
+      },
+      "gotaek-davidbro": {
+        "label": "블로그 · 대구종로고택점 방문기",
+        "url": "https://travel.davidbro.com/145"
+      }
+    }
+  },
+  "sihaon-ulju": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "건축상을 받은 건물답게 통유리와 높은 천고가 시원하고, 이국적인 분위기라 공간 구경만으로도 만족스럽다는 후기가 많아요.",
+        "tags": [
+          "건축",
+          "공간"
+        ],
+        "source_ids": [
+          "sihaon-polle",
+          "sihaon-ktrip"
+        ]
+      },
+      {
+        "text": "울산 특산물을 활용한 참 라떼, 배차 같은 시그니처 음료가 좋았다는 평이 있고, 커피도 대형 카페치고 괜찮다는 의견이에요.",
+        "tags": [
+          "시그니처",
+          "커피"
+        ],
+        "source_ids": [
+          "sihaon-polle",
+          "sihaon-ktrip"
+        ]
+      },
+      {
+        "text": "크로와상 등 베이커리가 생각보다 맛있다는 후기가 있고, 주차 공간도 넉넉하게 안내돼 있어요.",
+        "tags": [
+          "베이커리",
+          "주차"
+        ],
+        "source_ids": [
+          "sihaon-polle",
+          "sihaon-ktrip"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "1층은 큰 테이블 하나를 여럿이 함께 쓰는 구조라 불편했다는 의견이 있어요. 지하층 좌석이 더 편했다는 후기도 있어요.",
+        "tags": [
+          "좌석"
+        ],
+        "source_ids": [
+          "sihaon-polle"
+        ]
+      },
+      {
+        "text": "대중교통으로 가기 어려워 차가 있어야 방문할 수 있는 위치예요.",
+        "tags": [
+          "접근성"
+        ],
+        "source_ids": [
+          "sihaon-polle"
+        ]
+      },
+      {
+        "text": "하우스웨딩이나 대관이 있는 날은 임시 휴무가 될 수 있어 방문 전 확인이 필요해요.",
+        "tags": [
+          "대관",
+          "휴무"
+        ],
+        "source_ids": [
+          "sihaon-ktrip"
+        ]
+      }
+    ],
+    "sources": {
+      "sihaon-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/21c773/%EC%8B%9C%ED%95%98%EC%98%A8"
+      },
+      "sihaon-ktrip": {
+        "label": "한국관광 정보 · 시하온",
+        "url": "https://www.ktriptips.com/kor/food/3546420"
+      }
+    }
+  },
+  "concrete-wall-jecheon": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "건축상을 받은 노출 콘크리트 건물과 청풍호 풍경이 어우러져, 계절마다 다른 분위기를 느낄 수 있다는 후기가 많아요.",
+        "tags": [
+          "건축",
+          "호수뷰"
+        ],
+        "source_ids": [
+          "cw-polle",
+          "cw-mommom"
+        ]
+      },
+      {
+        "text": "서리태 크림 라떼와 콜드브루가 맛있고, 에그타르트와 레몬 파운드도 기대 이상이었다는 평이 있어요.",
+        "tags": [
+          "시그니처",
+          "디저트"
+        ],
+        "source_ids": [
+          "cw-polle"
+        ]
+      },
+      {
+        "text": "주차 공간이 넉넉하고, 지하 1층과 2층은 아이와 함께 이용할 수 있게 구분돼 있어요.",
+        "tags": [
+          "주차",
+          "아이 동반"
+        ],
+        "source_ids": [
+          "cw-polle",
+          "cw-mommom"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "가는 길이 구불구불하고 험하다는 의견이 있어요.",
+        "tags": [
+          "접근성"
+        ],
+        "source_ids": [
+          "cw-polle"
+        ]
+      },
+      {
+        "text": "1층에서 주문 후 위층으로 이동하는 구조라 좌석이 넉넉하지 않고, 주말엔 사람이 많아요. 1·3층은 노키즈존이에요.",
+        "tags": [
+          "좌석",
+          "혼잡",
+          "노키즈존"
+        ],
+        "source_ids": [
+          "cw-polle",
+          "cw-mommom"
+        ]
+      },
+      {
+        "text": "라스트오더가 오후 5시 무렵으로 이르고 수요일은 휴무라, 늦게 가면 이용이 어려워요.",
+        "tags": [
+          "영업시간"
+        ],
+        "source_ids": [
+          "cw-mommom"
+        ]
+      }
+    ],
+    "sources": {
+      "cw-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/1qh84a/%EC%BD%98%ED%81%AC%EB%A6%AC%ED%8A%B8%EC%9B%94"
+      },
+      "cw-mommom": {
+        "label": "맘맘 · 콘크리트월 방문 정보",
+        "url": "https://mom-mom.net/travel/places/66f0c7945d76893811f40fef"
+      }
+    }
+  },
+  "aleffee-asan": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "영인저수지가 내려다보이는 뷰와 독특한 외관, 넓은 실내가 좋다는 후기가 많아요.",
+        "tags": [
+          "저수지뷰",
+          "공간"
+        ],
+        "source_ids": [
+          "aleffee-polle",
+          "aleffee-mommom"
+        ]
+      },
+      {
+        "text": "야외 온돌 좌석이 있어 날씨 좋은 날 쉬어 가기 좋다는 평이 있어요.",
+        "tags": [
+          "야외 온돌"
+        ],
+        "source_ids": [
+          "aleffee-polle"
+        ]
+      },
+      {
+        "text": "누텔라 바나나 크로아상, 아산쌀 슈페너, 파스타 등 브런치와 베이커리 완성도가 좋다는 의견이에요.",
+        "tags": [
+          "베이커리",
+          "브런치",
+          "시그니처"
+        ],
+        "source_ids": [
+          "aleffee-polle",
+          "aleffee-mommom"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "아메리카노 7,500원, 카라멜라떼 9,000원 등 가격대가 높은 편이라는 의견이 여럿이에요.",
+        "tags": [
+          "가격"
+        ],
+        "source_ids": [
+          "aleffee-polle"
+        ]
+      },
+      {
+        "text": "음료는 가격에 비해 맛이 아쉽다는 평이 있어요.",
+        "tags": [
+          "음료"
+        ],
+        "source_ids": [
+          "aleffee-polle"
+        ]
+      },
+      {
+        "text": "주말엔 사람이 많아 시끄럽고 주차가 부족할 수 있으며, 대중교통 접근성은 떨어져요.",
+        "tags": [
+          "혼잡",
+          "주차",
+          "접근성"
+        ],
+        "source_ids": [
+          "aleffee-polle",
+          "aleffee-mommom"
+        ]
+      }
+    ],
+    "sources": {
+      "aleffee-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/56lhJY/%EC%95%84%EB%A0%88%ED%94%BC"
+      },
+      "aleffee-mommom": {
+        "label": "맘맘 · 아레피 방문 정보",
+        "url": "https://mom-mom.net/travel/places/64fe698263fbd7b77b117da7"
+      }
+    }
+  },
+  "destination9-anseong": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "9개 콘셉트로 나뉜 공간을 둘러보는 재미가 있고, 저수지와 갈대밭 풍경이 좋다는 후기가 많아요.",
+        "tags": [
+          "콘셉트 공간",
+          "저수지뷰"
+        ],
+        "source_ids": [
+          "d9-polle"
+        ]
+      },
+      {
+        "text": "좌석과 주차장이 넓고 화장실이 깨끗해 가족 단위로 가기 좋다는 평이 있어요.",
+        "tags": [
+          "주차",
+          "가족"
+        ],
+        "source_ids": [
+          "d9-polle"
+        ]
+      },
+      {
+        "text": "빵 종류가 다양하다는 의견이 있어요.",
+        "tags": [
+          "베이커리"
+        ],
+        "source_ids": [
+          "d9-polle"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "빵이 덮개 없이 진열돼 있어 위생이 걱정된다는 지적이 있어요.",
+        "tags": [
+          "위생"
+        ],
+        "source_ids": [
+          "d9-polle"
+        ]
+      },
+      {
+        "text": "아메리카노와 피스타치오 크림라떼, 배 시그니처 음료에 대한 평이 좋지 않고, 디저트 가격이 비싸다는 의견이 있어요.",
+        "tags": [
+          "음료",
+          "가격"
+        ],
+        "source_ids": [
+          "d9-polle"
+        ]
+      },
+      {
+        "text": "사람이 많아 편하게 앉기 어렵고 구조가 복잡하며, 근처 축사 냄새가 난다는 후기도 있어요.",
+        "tags": [
+          "혼잡",
+          "동선",
+          "냄새"
+        ],
+        "source_ids": [
+          "d9-polle"
+        ]
+      }
+    ],
+    "sources": {
+      "d9-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/4mhRiC/%EB%AA%A9%EC%A0%81%EC%A7%80%20%EB%82%98%EC%9D%B8"
+      }
+    }
+  },
+  "monavalley-asan": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "뷰가 좋아 연인, 친구, 가족 모임 장소로 추천한다는 후기가 있어요.",
+        "tags": [
+          "뷰",
+          "모임"
+        ],
+        "source_ids": [
+          "mona-polle"
+        ]
+      },
+      {
+        "text": "시그니처 조형물 앞이 사진 명소이고, 갤러리를 함께 둘러볼 수 있어요.",
+        "tags": [
+          "포토존",
+          "갤러리"
+        ],
+        "source_ids": [
+          "mona-polle"
+        ]
+      },
+      {
+        "text": "행사가 없는 날엔 주변 카페보다 한적하게 쉬기 좋다는 평이 있어요.",
+        "tags": [
+          "한적함"
+        ],
+        "source_ids": [
+          "mona-polle"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "음료 가격에 비해 맛이 아쉽다는 의견이 있어요.",
+        "tags": [
+          "가격",
+          "음료"
+        ],
+        "source_ids": [
+          "mona-polle"
+        ]
+      },
+      {
+        "text": "히비스커스 아이스크림이 너무 시큼했다는 평, 아이스 아메리카노가 처음엔 연하게 느껴졌다는 후기가 있어요.",
+        "tags": [
+          "메뉴"
+        ],
+        "source_ids": [
+          "mona-polle"
+        ]
+      },
+      {
+        "text": "결혼식 등 행사가 있는 날엔 하객과 섞여 붐비고, 주차는 유료예요.",
+        "tags": [
+          "혼잡",
+          "주차"
+        ],
+        "source_ids": [
+          "mona-polle"
+        ]
+      }
+    ],
+    "sources": {
+      "mona-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/2VQLn7/%EB%AA%A8%EB%82%98%EB%B0%B8%EB%A6%AC%20%EC%B9%B4%ED%8E%98%20%EB%8D%94%20%EA%B7%B8%EB%A6%B0"
+      }
+    }
+  },
+  "arena-pina-gyeongju": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "나정고운모래해변 바로 앞이라 통창 너머 바다뷰가 예쁜 대형 카페라는 후기가 많아요.",
+        "tags": [
+          "오션뷰",
+          "대형 카페"
+        ],
+        "source_ids": [
+          "arena-dining",
+          "arena-kbsm"
+        ]
+      },
+      {
+        "text": "층마다 콘셉트가 달라 모임하기 좋고, 무료 주차장이 넓어요.",
+        "tags": [
+          "공간",
+          "주차"
+        ],
+        "source_ids": [
+          "arena-dining",
+          "arena-kbsm"
+        ]
+      },
+      {
+        "text": "땅콩크림라떼 '고운 모래'와 다양한 소금빵, 파스타까지 있어 식사 겸 들르기 좋아요.",
+        "tags": [
+          "시그니처",
+          "베이커리",
+          "식사"
+        ],
+        "source_ids": [
+          "arena-dining",
+          "arena-kbsm"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "아메리카노 6,500원 등 가격 만족도는 맛이나 응대보다 낮은 편이에요.",
+        "tags": [
+          "가격"
+        ],
+        "source_ids": [
+          "arena-dining"
+        ]
+      },
+      {
+        "text": "빵은 아주 특별하진 않고 무난하게 맛있는 정도라는 평이 있어요.",
+        "tags": [
+          "베이커리"
+        ],
+        "source_ids": [
+          "arena-dining"
+        ]
+      },
+      {
+        "text": "평일과 주말 영업시간이 달라 방문 전 확인이 필요해요.",
+        "tags": [
+          "영업시간"
+        ],
+        "source_ids": [
+          "arena-dining"
+        ]
+      }
+    ],
+    "sources": {
+      "arena-dining": {
+        "label": "다이닝코드 방문자 후기",
+        "url": "https://www.diningcode.com/profile.php?rid=9wbp5pdvGA61"
+      },
+      "arena-kbsm": {
+        "label": "경북신문 · 동경주 구석구석",
+        "url": "https://www.kbsm.net/news/view.php?idx=500193"
+      }
+    }
+  },
+  "terarosa-gyeongju": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "마당을 중심으로 한옥 공간이 이어지고 왕릉이 보여, 경주 감성을 느끼기 좋은 능뷰 한옥 카페라는 평이에요.",
+        "tags": [
+          "한옥",
+          "능뷰"
+        ],
+        "source_ids": [
+          "tera-mommom"
+        ]
+      },
+      {
+        "text": "규모가 커서 붐벼도 답답하지 않고, 좌식룸이 있어 아이와 함께 가기도 편해요.",
+        "tags": [
+          "공간",
+          "좌식"
+        ],
+        "source_ids": [
+          "tera-mommom"
+        ]
+      },
+      {
+        "text": "테라로사답게 핸드드립 커피 선택지가 다양해요.",
+        "tags": [
+          "핸드드립"
+        ],
+        "source_ids": [
+          "tera-mommom"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "공간이 여러 동으로 나뉘어 있어 빈자리를 직접 돌아다니며 찾아야 해요.",
+        "tags": [
+          "좌석"
+        ],
+        "source_ids": [
+          "tera-mommom"
+        ]
+      },
+      {
+        "text": "점심 이후엔 주차 대기가 생기고, 무료 주차 시간이 지나면 요금이 붙어요.",
+        "tags": [
+          "주차"
+        ],
+        "source_ids": [
+          "tera-mommom"
+        ]
+      },
+      {
+        "text": "한옥 구조라 유모차 동선에 턱이 있을 수 있어요.",
+        "tags": [
+          "동선",
+          "유모차"
+        ],
+        "source_ids": [
+          "tera-mommom"
+        ]
+      }
+    ],
+    "sources": {
+      "tera-mommom": {
+        "label": "맘맘 · 테라로사 경주점 방문 정보",
+        "url": "https://mom-mom.net/travel/places/678f69247c2627e93a181598"
+      }
+    }
+  },
+  "jm-coffee-roasters-busan": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "로스터리답게 커피가 맛있고 종류가 다양해 커피를 원 없이 즐길 수 있다는 후기가 있어요.",
+        "tags": [
+          "커피",
+          "로스터리"
+        ],
+        "source_ids": [
+          "jm-polle",
+          "jm-ktrip"
+        ]
+      },
+      {
+        "text": "공간이 넓고 대변항과 바다가 보이는 야외 테이블이 있어요.",
+        "tags": [
+          "공간",
+          "야외 좌석"
+        ],
+        "source_ids": [
+          "jm-polle",
+          "jm-ktrip"
+        ]
+      },
+      {
+        "text": "주차장이 넓고, 아이스크림과 빵도 무난하게 맛있다는 평이에요.",
+        "tags": [
+          "주차",
+          "디저트"
+        ],
+        "source_ids": [
+          "jm-polle"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "커피 가격이 많이 올랐고 예전에 있던 리필이 없어졌으며, 라떼 양이 줄었다는 의견이 있어요.",
+        "tags": [
+          "가격",
+          "리필"
+        ],
+        "source_ids": [
+          "jm-polle"
+        ]
+      },
+      {
+        "text": "에스프레소바, 드립, 논카페인 주문 장소가 나뉘어 있어 번거롭다는 평이 있어요.",
+        "tags": [
+          "주문 동선"
+        ],
+        "source_ids": [
+          "jm-polle",
+          "jm-ktrip"
+        ]
+      },
+      {
+        "text": "사람이 많아 붐비고, 전신주가 보여 뷰는 기대만큼은 아니라는 의견이 있어요. 8세 미만은 출입할 수 없어요.",
+        "tags": [
+          "혼잡",
+          "뷰",
+          "노키즈존"
+        ],
+        "source_ids": [
+          "jm-polle"
+        ]
+      }
+    ],
+    "sources": {
+      "jm-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/4NGVMz/%EC%A0%9C%EC%9D%B4%EC%97%A0%20%EC%BB%A4%ED%94%BC%20%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4"
+      },
+      "jm-ktrip": {
+        "label": "한국관광 정보 · 제이엠커피로스터스",
+        "url": "https://www.ktriptips.com/kor/food/4070624"
+      }
+    }
+  },
+  "infilm-gyeongsan": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "피라미드형 건물과 실내에 비가 내리는 공간이 독특하고, 공간 구분이 잘 돼 있다는 후기가 많아요.",
+        "tags": [
+          "건축",
+          "비 내리는 공간"
+        ],
+        "source_ids": [
+          "infilm-polle",
+          "infilm-mommom"
+        ]
+      },
+      {
+        "text": "빵과 케이크가 맛있다는 평이 많고, 특히 프레즐이 유명해요.",
+        "tags": [
+          "베이커리"
+        ],
+        "source_ids": [
+          "infilm-polle",
+          "infilm-mommom"
+        ]
+      },
+      {
+        "text": "견과류 맛이 고소한 인필름 라떼가 좋았다는 후기가 있고, 주차장과 화장실이 쾌적해요.",
+        "tags": [
+          "시그니처",
+          "주차",
+          "화장실"
+        ],
+        "source_ids": [
+          "infilm-polle",
+          "infilm-mommom"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "아이스 아메리카노가 맛없었다는 등 음료는 평이 엇갈려요.",
+        "tags": [
+          "음료"
+        ],
+        "source_ids": [
+          "infilm-polle"
+        ]
+      },
+      {
+        "text": "인필름 라떼는 양이 적다는 의견이 있고, 주말엔 가족 단위 손님이 많아 붐벼요.",
+        "tags": [
+          "양",
+          "혼잡"
+        ],
+        "source_ids": [
+          "infilm-polle"
+        ]
+      },
+      {
+        "text": "C동 복층은 노키즈존이고, 대중교통으로 가기 어려우며, 비 내리는 공간에선 옷이 젖을 수 있어요.",
+        "tags": [
+          "노키즈존",
+          "접근성"
+        ],
+        "source_ids": [
+          "infilm-mommom"
+        ]
+      }
+    ],
+    "sources": {
+      "infilm-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/43LSIW/%EC%9D%B8%ED%95%84%EB%A6%84"
+      },
+      "infilm-mommom": {
+        "label": "맘맘 · 인필름 방문 정보",
+        "url": "https://mom-mom.net/travel/places/65fb8d78accf68cf6fb5dd30"
+      }
+    }
+  },
+  "9ro-pyeongsang-guro": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "푸른수목원 쪽 초록뷰가 시원하게 펼쳐지고, 층마다 평상 좌석이 있어 가족끼리 편하게 쉬기 좋다는 후기가 많아요.",
+        "tags": [
+          "숲뷰",
+          "평상"
+        ],
+        "source_ids": [
+          "9ro-polle",
+          "9ro-mommom",
+          "9ro-seoul"
+        ]
+      },
+      {
+        "text": "커피 리필이 1회 가능하고, 소금빵과 수제 초콜릿이 맛있다는 평이 있어요.",
+        "tags": [
+          "리필",
+          "베이커리"
+        ],
+        "source_ids": [
+          "9ro-polle",
+          "9ro-mommom"
+        ]
+      },
+      {
+        "text": "엘리베이터와 셀프바 담요, 어린이 음료가 있어 아이와 가기 편해요.",
+        "tags": [
+          "아이 동반",
+          "편의시설"
+        ],
+        "source_ids": [
+          "9ro-mommom"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "아메리카노가 9,000원부터 시작해 가격 부담이 크고, 1인 1음료가 필수라는 불만이 있어요.",
+        "tags": [
+          "가격"
+        ],
+        "source_ids": [
+          "9ro-polle",
+          "9ro-mommom"
+        ]
+      },
+      {
+        "text": "주차장이 좁아 옆 건물에 주차해야 했다는 후기가 있어요.",
+        "tags": [
+          "주차"
+        ],
+        "source_ids": [
+          "9ro-polle"
+        ]
+      },
+      {
+        "text": "야외 테라스와 루프탑은 노키즈존이고, 평상엔 테이블이 없어 불편하다는 의견, 오후엔 빵이 많이 빠져 있다는 후기가 있어요.",
+        "tags": [
+          "노키즈존",
+          "좌석",
+          "베이커리"
+        ],
+        "source_ids": [
+          "9ro-polle",
+          "9ro-mommom"
+        ]
+      }
+    ],
+    "sources": {
+      "9ro-polle": {
+        "label": "뽈레 방문자 리뷰",
+        "url": "https://polle.com/place/2OZ8zE/9%20%EB%A1%9C%ED%8F%89%EC%83%81"
+      },
+      "9ro-mommom": {
+        "label": "맘맘 · 9로평상 방문 정보",
+        "url": "https://mom-mom.net/travel/places/65936cdc6179429d5d2423ae"
+      },
+      "9ro-seoul": {
+        "label": "서울신문 · 건축 오디세이",
+        "url": "https://m.seoul.co.kr/news/2024/03/25/20240325019001"
+      }
+    }
+  },
+  "greetvi-seosaeng": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "바다를 향한 통창으로 파노라마 오션뷰가 펼쳐져, 기장 오션뷰 카페보다 웅장하다는 평이 있어요.",
+        "tags": [
+          "오션뷰",
+          "통창"
+        ],
+        "source_ids": [
+          "greetvi-yeogiu"
+        ]
+      },
+      {
+        "text": "1층에 모래마당이 있어 아이와 함께 놀기 좋고, 주차는 무료예요.",
+        "tags": [
+          "모래마당",
+          "주차"
+        ],
+        "source_ids": [
+          "greetvi-yeogiu"
+        ]
+      },
+      {
+        "text": "크림이 올라간 그릿비 커피와 블루베리 크림라떼가 시그니처예요.",
+        "tags": [
+          "시그니처"
+        ],
+        "source_ids": [
+          "greetvi-yeogiu"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "메뉴 가격이 비싼 편이라는 의견이 있어요.",
+        "tags": [
+          "가격"
+        ],
+        "source_ids": [
+          "greetvi-yeogiu"
+        ]
+      },
+      {
+        "text": "천장이 높고 넓어 소리가 울린다는 평이 있어요.",
+        "tags": [
+          "소음"
+        ],
+        "source_ids": [
+          "greetvi-yeogiu"
+        ]
+      },
+      {
+        "text": "오픈시네마와 루프탑은 안전 문제로 노키즈존이에요.",
+        "tags": [
+          "노키즈존"
+        ],
+        "source_ids": [
+          "greetvi-yeogiu"
+        ]
+      }
+    ],
+    "sources": {
+      "greetvi-yeogiu": {
+        "label": "여기유 · 그릿비 서생점",
+        "url": "https://xn--ok0b236bp0a.com/place/26526"
+      }
+    }
+  },
+  "rotti-forest-busan": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "2층 빵 진열 규모가 압도적이고, 빵과 커피 모두 만족스러웠다는 후기가 있어요.",
+        "tags": [
+          "베이커리",
+          "커피"
+        ],
+        "source_ids": [
+          "rotti-blog"
+        ]
+      },
+      {
+        "text": "치아바타를 올리브유와 곁들여 먹는 조합이 인상적이었다는 평이 있어요.",
+        "tags": [
+          "메뉴"
+        ],
+        "source_ids": [
+          "rotti-blog"
+        ]
+      },
+      {
+        "text": "루프탑에서 도심 풍경과 동래별장 한옥·정원 뷰를 함께 볼 수 있어요.",
+        "tags": [
+          "루프탑",
+          "뷰"
+        ],
+        "source_ids": [
+          "rotti-blog"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "5층 건물에 비해 주차 공간이 매우 좁아, 주말엔 걸어가거나 일찍 가는 걸 권해요.",
+        "tags": [
+          "주차"
+        ],
+        "source_ids": [
+          "rotti-blog"
+        ]
+      },
+      {
+        "text": "2층에서 빵을 고르고 3층에서 커피를 받는 동선이 번거롭다는 의견이 있어요.",
+        "tags": [
+          "동선"
+        ],
+        "source_ids": [
+          "rotti-blog"
+        ]
+      },
+      {
+        "text": "가격대가 다소 높은 편이라는 평이 있어요.",
+        "tags": [
+          "가격"
+        ],
+        "source_ids": [
+          "rotti-blog"
+        ]
+      }
+    ],
+    "sources": {
+      "rotti-blog": {
+        "label": "블로그 · 온천장 로띠포레스트 방문기",
+        "url": "https://keyzard.cc/views/nb/b2ltb21nZWVtbWtsbm9oZmtmZm4"
+      }
+    }
+  },
+  "most-seokmun-hoengseong": {
+    "updated_at": "2026-11",
+    "good": [
+      {
+        "text": "미술관처럼 작품을 감상할 수 있는 갤러리형 카페로, 건물·작품·창밖 자연이 하나로 이어진다는 후기가 있어요.",
+        "tags": [
+          "갤러리",
+          "공간"
+        ],
+        "source_ids": [
+          "most-blog",
+          "most-gna"
+        ]
+      },
+      {
+        "text": "넓은 잔디와 조형물, 야외 펫존이 있어 산책하며 쉬기 좋고, 책 읽기와 색칠 공간도 있어요.",
+        "tags": [
+          "정원",
+          "반려동물"
+        ],
+        "source_ids": [
+          "most-blog",
+          "most-gna"
+        ]
+      },
+      {
+        "text": "강원도 감자볼, 감자수프, 뇨끼 등 지역색 있는 메뉴가 있어요.",
+        "tags": [
+          "메뉴"
+        ],
+        "source_ids": [
+          "most-gna",
+          "most-make2t"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "text": "주말 오후엔 주차장이 혼잡하다는 후기가 있어요.",
+        "tags": [
+          "주차",
+          "혼잡"
+        ],
+        "source_ids": [
+          "most-blog"
+        ]
+      },
+      {
+        "text": "인기 메뉴는 일찍 품절될 수 있어요.",
+        "tags": [
+          "품절"
+        ],
+        "source_ids": [
+          "most-blog"
+        ]
+      },
+      {
+        "text": "아메리카노 7,500원 등 가격대가 높은 편이고, 매주 화요일은 휴무예요.",
+        "tags": [
+          "가격",
+          "휴무"
+        ],
+        "source_ids": [
+          "most-make2t",
+          "most-gna"
+        ]
+      }
+    ],
+    "sources": {
+      "most-blog": {
+        "label": "블로그 · 횡성 모스트석문 방문기",
+        "url": "https://keyzard.cc/views/nb/LDYyMjZmbGVlbW1rbGhpbWZvbWtv"
+      },
+      "most-gna": {
+        "label": "글로벌뉴스통신 · 모스트석문",
+        "url": "https://www.globalnewsagency.kr/news/articleView.html?idxno=497302"
+      },
+      "most-make2t": {
+        "label": "모스트석문 메뉴·운영 정보",
+        "url": "https://www.make2t.kr/2026/11/rausik-hoengseong-mostseokmun-free-garden.html"
+      }
+    }
   }
 }

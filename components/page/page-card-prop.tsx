@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn, shuffleWithSeed } from "@/lib/utils";
+import { NEW_CAFE_LABEL, isNewCafeRating } from "@/lib/rating-format";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRight, Loader2, MapPin, Star } from "lucide-react";
 import { LocationDistance } from "@/components/location/location-distance";
@@ -179,7 +180,9 @@ export function CafeCard({
         {naverRating !== null && (
           <span className="absolute top-4 left-4 inline-flex items-center gap-1 rounded-full bg-linear-to-r from-autumn to-[#7d16ed] px-3 py-1.5 text-xs font-semibold text-white shadow-sm">
             <Star aria-hidden="true" className="size-3.5 fill-white" />
-            네이버 {naverRating.toFixed(1)}
+            {isNewCafeRating(naverRating)
+              ? NEW_CAFE_LABEL
+              : `네이버 ${naverRating.toFixed(1)}`}
           </span>
         )}
       </div>

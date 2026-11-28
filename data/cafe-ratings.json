@@ -260,5 +260,35 @@
       "naver": [4.7, 6137],
       "google": [4.6, 1144]
     }
+  },
+  "sounds-of-sunset-yeongjongdo": {
+    "2026-11": {
+      "naver": [4.82, 3837],
+      "google": [4.1, 9]
+    }
+  },
+  "rotti-forest-busan": {
+    "2026-11": {
+      "naver": [4.5, 1041],
+      "google": [4.2, 35]
+    }
+  },
+  "9ro-pyeongsang-guro": {
+    "2026-11": {
+      "naver": [4.24, 1884],
+      "google": [3.8, 63]
+    }
+  },
+  "the-house-of-terarosa-seoul": {
+    "2026-11": {
+      "naver": [4.86, 546],
+      "google": [5.0, 15]
+    }
+  },
+  "tim-hortons-banff-town-seongsu": {
+    "2026-11": {
+      "naver": [4.87, 841],
+      "google": [4.9, 35]
+    }
   }
 }

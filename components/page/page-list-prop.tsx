@@ -9,6 +9,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import {
+  NEW_CAFE_LABEL,
+  formatRatingWithLabel,
+  isNewCafeRating,
+} from "@/lib/rating-format";
+import {
   Armchair,
   AtSign,
   Baby,
@@ -31,6 +36,19 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+
+// 평점 표시 문구. 모든 평점이 0이면 "신규점" 하나만 보여준다.
+function ratingTexts(ratings: { label: string; rating: number }[]) {
+  if (
+    ratings.length > 0 &&
+    ratings.every(({ rating }) => isNewCafeRating(rating))
+  ) {
+    return [NEW_CAFE_LABEL];
+  }
+  return ratings.map(({ label, rating }) =>
+    formatRatingWithLabel(label, rating),
+  );
+}
 
 // 목록 한 줄에 필요한 카페 정보. 서버(page-list.tsx)에서 cafe-basic.json과 cafe-details.json을 합쳐 만든다.
 export type ListRow = {
@@ -90,10 +108,7 @@ const columns: {
     icon: Star,
     defaultVisible: true,
     desktopOnly: true,
-    render: (row) =>
-      lines(
-        row.ratings.map(({ label, rating }) => `${label} ${rating.toFixed(2)}`),
-      ),
+    render: (row) => lines(ratingTexts(row.ratings)),
   },
   {
     key: "types",
@@ -516,13 +531,13 @@ function CafeCell({ row, index }: { row: ListRow; index: number }) {
         </div>
         {row.ratings.length > 0 && (
           <p className="mt-2 flex items-center gap-2 text-[12px] font-bold whitespace-nowrap text-[#795f55] sm:hidden">
-            {row.ratings.map(({ label, rating }) => (
-              <span key={label} className="inline-flex items-center gap-0.5">
+            {ratingTexts(row.ratings).map((text) => (
+              <span key={text} className="inline-flex items-center gap-0.5">
                 <Star
                   aria-hidden="true"
                   className="size-3 fill-autumn text-autumn"
                 />
-                {label} {rating.toFixed(2)}
+                {text}
               </span>
             ))}
           </p>

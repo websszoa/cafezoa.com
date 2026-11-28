@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { NEW_CAFE_LABEL, isNewCafeRating } from "@/lib/rating-format";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CafeCard } from "@/components/page/page-card-prop";
@@ -620,7 +621,14 @@ function RatingBox({
   return (
     <div className="rounded-2xl bg-cream p-4">
       <p className="text-xs font-bold text-[#9c8578]">{label}</p>
-      {rating ? (
+      {rating && isNewCafeRating(rating.rating) ? (
+        <>
+          <p className="mt-1 text-xl font-extrabold">{NEW_CAFE_LABEL}</p>
+          <p className="mt-1 text-[12px] leading-5 text-[#5a4031]">
+            아직 평점이 없어요 <br /> {rating.month} 기준
+          </p>
+        </>
+      ) : rating ? (
         <>
           <p className="mt-1 flex items-center gap-1 text-xl font-extrabold">
             <Star className="size-4 fill-autumn text-autumn" />
