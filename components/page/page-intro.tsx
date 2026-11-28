@@ -101,7 +101,7 @@ export function PageIntro() {
         <div className="mt-auto -mb-4 w-[min(760px,100vw)] shrink-0 pt-6 sm:absolute sm:-bottom-8 sm:left-1/2 sm:mb-0 sm:-translate-x-1/2 sm:pt-0">
           <div className="relative aspect-1680/936">
             <Image
-              src={`${APP_IMAGE_BASE_URL}images/main-hero-autumn.png`}
+              src={`${APP_IMAGE_BASE_URL}images/main-hero-autumn.webp`}
               fill
               alt="가을 야외 카페에서 커피를 즐기는 사람들"
               priority
