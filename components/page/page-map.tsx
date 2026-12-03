@@ -8,7 +8,6 @@ import {
   MapListButton,
   MapNavMenu,
   MapProvider,
-  MapStartDialog,
   NaverMap,
   type MapListCafe,
 } from "@/components/page/page-map-prop";
@@ -104,7 +103,6 @@ export function PageMap() {
 
         <MapCafeListDrawer />
         <MapCafeDrawer />
-        <MapStartDialog />
       </main>
     </MapProvider>
   );

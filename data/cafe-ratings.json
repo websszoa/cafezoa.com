@@ -290,5 +290,41 @@
       "naver": [4.87, 841],
       "google": [4.9, 35]
     }
+  },
+  "flowerflow-magok": {
+    "2026-11": {
+      "naver": [4.51, 1063],
+      "google": [4.5, 41]
+    }
+  },
+  "starbucks-the-yangpyeong-dt": {
+    "2026-11": {
+      "naver": [4.37, 14623],
+      "google": [4.2, 3035]
+    }
+  },
+  "two-hearts-bakery-uijeongbu": {
+    "2026-11": {
+      "naver": [4.88, 13378],
+      "google": [4.3, 147]
+    }
+  },
+  "terarosa-jungmun-eco-lounge-dt": {
+    "2026-12": {
+      "naver": [4.8, 1974],
+      "google": [4.4, 203]
+    }
+  },
+  "beclassy-eulwangri": {
+    "2026-12": {
+      "naver": [4.82, 6177],
+      "google": [4.2, 62]
+    }
+  },
+  "positive-space-566-gimpo": {
+    "2026-12": {
+      "naver": [3.86, 13515],
+      "google": [3.8, 1386]
+    }
   }
 }

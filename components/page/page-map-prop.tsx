@@ -6,10 +6,6 @@ import Script from "next/script";
 import { Button } from "@/components/ui/button";
 import { LocationDistance } from "@/components/location/location-distance";
 import { useLocation } from "@/components/location/location-provider";
-import {
-  DialogMapStart,
-  type MapStartChoice,
-} from "@/components/dialog/dialog-map-start";
 import { APP_IMAGE_BASE_URL } from "@/lib/constants";
 import { introLinks } from "@/lib/menu";
 import { distanceBetween } from "@/lib/utils";
@@ -21,16 +17,19 @@ import {
 import {
   ArrowRight,
   ChevronDown,
+  CircleParking,
   Coffee,
   House,
-  List,
+  LocateFixed,
   MapPinned,
   MessageSquare,
   Minus,
   Plus,
   Search,
   Star,
+  ThumbsUp,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import {
   createContext,
@@ -184,6 +183,8 @@ export type MapListCafe = {
 
 type SortOption = {
   label: string;
+  // 정렬 메뉴에서 제목 앞에 붙는 아이콘
+  icon: LucideIcon;
   getValue: (cafe: MapListCafe) => number | null;
   // 있으면 이 조건에 맞는 카페만 목록·지도에 남긴다.
   filter?: (cafe: MapListCafe) => boolean;
@@ -194,27 +195,32 @@ const sortOptions: Record<
   "naver" | "google" | "review" | "nearby" | "parking",
   SortOption
 > = {
+  // 값이 클수록 위로 오도록 거리에 -를 붙인다. (가까울수록 큰 값)
+  nearby: {
+    label: "가까운 카페 보기",
+    icon: LocateFixed,
+    getValue: (cafe: MapListCafe) =>
+      cafe.distance == null ? null : -cafe.distance,
+  },
   naver: {
     label: "네이버 평점 높은 순",
+    icon: Star,
     getValue: (cafe: MapListCafe) => cafe.naverRating,
   },
   google: {
     label: "구글 평점 높은 순",
+    icon: ThumbsUp,
     getValue: (cafe: MapListCafe) => cafe.googleRating,
   },
   review: {
     label: "리뷰 많은 순",
+    icon: MessageSquare,
     getValue: (cafe: MapListCafe) => cafe.reviewCount,
-  },
-  // 값이 클수록 위로 오도록 거리에 -를 붙인다. (가까울수록 큰 값)
-  nearby: {
-    label: "가까운 순",
-    getValue: (cafe: MapListCafe) =>
-      cafe.distance == null ? null : -cafe.distance,
   },
   // 무료 주차 카페만 거른 뒤 네이버 평점 높은 순으로 보여준다.
   parking: {
     label: "주차 무료 카페",
+    icon: CircleParking,
     getValue: (cafe: MapListCafe) => cafe.naverRating,
     filter: (cafe: MapListCafe) => cafe.freeParking,
   },
@@ -297,10 +303,10 @@ export function MapProvider({
     [],
   );
 
-  // 내 위치가 없으면 "가까운 순"을 쓸 수 없으므로 기본 정렬로 보여준다.
+  // 내 위치가 없으면 "가까운 카페 보기"를 쓸 수 없으므로 기본 정렬로 보여준다.
   const sort = selectedSort === "nearby" && !location ? "naver" : selectedSort;
 
-  // "가까운 순"을 골랐는데 내 위치가 없으면 위치 안내 팝업을 연다.
+  // "가까운 카페 보기"를 골랐는데 내 위치가 없으면 위치 안내 팝업을 연다.
   const setSort = useCallback(
     (next: SortKey) => {
       if (next === "nearby" && !location) openDialog();
@@ -398,7 +404,7 @@ function MapSearch() {
             setQuery(value);
           }
         }}
-        className="w-full rounded-full border-2 border-bark bg-white py-2.5 pr-10 pl-10 text-sm text-bark shadow-[3px_3px_0_var(--color-bark)] outline-none placeholder:text-stone-400"
+        className="w-full rounded-full border-2 border-bark bg-white py-2.5 pr-10 pl-10 text-sm text-bark outline-none placeholder:text-stone-400"
       />
     </div>
   );
@@ -407,13 +413,14 @@ function MapSearch() {
 // 정렬 기준 선택 메뉴. 하단 정렬 버튼과 카페 목록 서랍의 제목에 함께 쓴다.
 function MapSortMenu({
   trigger,
-  icon,
   side = "bottom",
   align = "start",
+  anchor,
   onPick,
 }: {
   trigger: ComponentProps<typeof DropdownMenuTrigger>["render"];
-  icon?: ReactNode;
+  // 메뉴를 붙일 기준 요소. 없으면 trigger 기준으로 연다.
+  anchor?: RefObject<HTMLElement | null>;
   side?: "top" | "bottom";
   align?: "start" | "center";
   // 항목을 고를 때마다 실행한다. (이미 선택된 항목을 다시 골라도 실행된다)
@@ -424,31 +431,35 @@ function MapSortMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={trigger}>
-        {icon}
         {sortOptions[sort].label}
         <ChevronDown aria-hidden="true" className="size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         side={side}
         align={align}
+        anchor={anchor}
         sideOffset={8}
-        className="w-52 rounded-2xl border-2 border-bark bg-white p-1.5 shadow-[3px_3px_0_var(--color-bark)] ring-0"
+        className="w-52 rounded-2xl border-2 border-bark bg-white p-1.5 ring-0"
       >
         <DropdownMenuRadioGroup
           value={sort}
           onValueChange={(value) => setSort(value as SortKey)}
         >
-          {(Object.keys(sortOptions) as SortKey[]).map((key) => (
-            <DropdownMenuRadioItem
-              key={key}
-              value={key}
-              closeOnClick
-              onClick={onPick}
-              className="rounded-xl py-2 text-bark focus:bg-cream focus:text-bark data-checked:font-bold data-checked:text-autumn"
-            >
-              {sortOptions[key].label}
-            </DropdownMenuRadioItem>
-          ))}
+          {(Object.keys(sortOptions) as SortKey[]).map((key) => {
+            const { label, icon: Icon } = sortOptions[key];
+            return (
+              <DropdownMenuRadioItem
+                key={key}
+                value={key}
+                closeOnClick
+                onClick={onPick}
+                className="rounded-xl py-2 text-bark focus:bg-cream focus:text-bark focus:**:text-bark data-checked:font-bold data-checked:text-autumn focus:[&_svg]:text-autumn"
+              >
+                <Icon aria-hidden="true" className="text-autumn" />
+                {label}
+              </DropdownMenuRadioItem>
+            );
+          })}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -651,7 +662,7 @@ export function NaverMap({ cafes }: { cafes: MapListCafe[] }) {
       />
       {zoom !== null && (
         <div
-          className={`absolute top-4 z-20 hidden items-center gap-1 rounded-full border-2 border-bark bg-white p-1 text-xs font-bold text-bark shadow-[3px_3px_0_var(--color-bark)] transition-[right] duration-300 lg:flex ${
+          className={`absolute top-4 z-20 hidden items-center gap-1 rounded-full border-2 border-bark bg-white p-1 text-xs font-bold text-bark transition-[right] duration-300 lg:flex ${
             detailOpen ? "right-[calc(min(23rem,100vw-2rem)+2rem)]" : "right-4"
           }`}
         >
@@ -707,10 +718,7 @@ function MapPhoto({
   return (
     // 개발은 로컬 public, 배포는 GitHub 주소에서 이미지를 직접 불러온다.
     // eslint-disable-next-line jsx-a11y/alt-text -- alt는 props로 받는다.
-    <Image
-      {...props}
-      onError={() => setFailedSrc(String(props.src))}
-    />
+    <Image {...props} onError={() => setFailedSrc(String(props.src))} />
   );
 }
 
@@ -724,7 +732,7 @@ export function MapNavMenu() {
             variant="sprout"
             size="icon"
             aria-label="홈·페이지 이동 메뉴"
-            className="size-10 bg-leaf p-0 text-bark hover:bg-leaf-dark lg:size-11"
+            className="size-10 bg-leaf p-0 text-bark shadow-none hover:bg-leaf-dark lg:size-11"
           />
         }
       >
@@ -734,7 +742,7 @@ export function MapNavMenu() {
         side="bottom"
         align="start"
         sideOffset={8}
-        className="w-48 rounded-2xl border-2 border-bark bg-white p-1.5 shadow-[3px_3px_0_var(--color-bark)] ring-0"
+        className="w-48 rounded-2xl border-2 border-bark bg-white p-1.5 ring-0"
       >
         <DropdownMenuItem
           render={<Link href="/" />}
@@ -759,41 +767,40 @@ export function MapNavMenu() {
   );
 }
 
-// 지도 페이지에 들어오면 보기 방식을 고르는 팝업을 띄운다.
-// 고르면 그 기준으로 정렬하고, PC에서는 카페 목록 서랍도 연다. (모바일은 지도를 가리지 않게 열지 않는다)
-// "내 위치"는 위치가 없으면 위치 안내 팝업이 이어서 뜬다.
-export function MapStartDialog() {
-  const { setSort, setListOpen, isDesktop } = useMap();
-  const [open, setOpen] = useState(true);
-
-  const handlePick = (choice: MapStartChoice) => {
-    setOpen(false);
-    setSort(choice);
-    if (isDesktop) setListOpen(true);
-  };
-
-  return (
-    <DialogMapStart open={open} onOpenChange={setOpen} onPick={handlePick} />
-  );
-}
-
-// 화면 하단 가운데의 정렬 버튼. 누르면 정렬 기준 메뉴가 열리고, 기준을 고르면 카페 목록 서랍이 열린다.
+// 화면 하단 가운데의 정렬 버튼. 앞 아이콘은 카페 목록 서랍을 열고 닫고, 제목을 누르면 정렬 기준 메뉴가 열린다.
 export function MapListButton() {
-  const { setListOpen } = useMap();
+  const { sort, listOpen, setListOpen } = useMap();
+  // 지금 고른 정렬 기준의 아이콘을 앞에 보여준다.
+  const SortIcon = sortOptions[sort].icon;
+  // 정렬 메뉴는 버튼 전체(아이콘+제목)의 가운데를 기준으로 연다.
+  const pillRef = useRef<HTMLDivElement>(null);
 
   return (
-    <MapSortMenu
-      side="top"
-      align="center"
-      onPick={() => setListOpen(true)}
-      icon={<List aria-hidden="true" className="size-4 text-autumn" />}
-      trigger={
-        <Button
-          variant="seed"
-          className="h-10 bg-white text-bark shadow-[3px_3px_0_var(--color-bark)] hover:bg-cream"
-        />
-      }
-    />
+    <div
+      ref={pillRef}
+      className="inline-flex h-10 items-center gap-0.5 rounded-full border-2 border-bark bg-white p-1 text-sm font-bold text-bark"
+    >
+      {/* 아이콘: 누를 때마다 왼쪽(모바일은 아래) 카페 목록을 열고 닫는다. 마우스 오버 효과는 지도 줌 버튼과 같다. */}
+      <button
+        type="button"
+        onClick={() => setListOpen(!listOpen)}
+        aria-label={listOpen ? "카페 목록 닫기" : "카페 목록 열기"}
+        aria-pressed={listOpen}
+        className="grid size-7 cursor-pointer place-items-center rounded-full bg-cream text-autumn transition-colors outline-none hover:bg-[#ead9ca] focus-visible:ring-2 focus-visible:ring-autumn"
+      >
+        <SortIcon aria-hidden="true" className="size-4" />
+      </button>
+      {/* 제목: 누르면 정렬 기준 메뉴가 열리고, 기준을 고르면 카페 목록이 열린다. */}
+      <MapSortMenu
+        side="top"
+        align="center"
+        anchor={pillRef}
+        onPick={() => setListOpen(true)}
+        trigger={
+          <button className="flex h-full cursor-pointer items-center gap-1.5 rounded-full pr-3 pl-1 transition-colors outline-none hover:text-autumn focus-visible:ring-2 focus-visible:ring-autumn" />
+        }
+      />
+    </div>
   );
 }
 
@@ -813,7 +820,9 @@ export function MapCafeListDrawer() {
     selectedCafe,
     isDesktop,
   } = useMap();
-  const listLimitLabel = listLimit === null ? "전체" : `TOP ${listLimit}`;
+  // 전체일 때는 지금 목록에 보이는 카페 수를 함께 보여준다. (검색·필터 결과 반영)
+  const listLimitLabel =
+    listLimit === null ? `전체 ${sortedCafes.length}` : `TOP ${listLimit}`;
   // 목록에서 카페를 누르면 지도를 그 위치로 옮기고 상세 서랍을 연다.
   function focusCafe(cafe: MapListCafe) {
     const naver = window.naver;
@@ -848,7 +857,7 @@ export function MapCafeListDrawer() {
               variant="sprout"
               size="icon"
               aria-label="홈으로 이동"
-              className="size-11 shrink-0 bg-leaf p-0 text-bark hover:bg-leaf-dark"
+              className="size-11 shrink-0 bg-leaf p-0 text-bark shadow-none hover:bg-leaf-dark"
             >
               <MapPinned className="size-5" />
             </Button>
@@ -1111,7 +1120,7 @@ function MapCafeDrawerBody({ cafe }: { cafe: MapListCafe }) {
         <Button
           render={<Link href={`/cafe/${cafe.slug}`} />}
           nativeButton={false}
-          className="mt-4 h-auto w-full gap-1.5 rounded-full border-2 border-bark bg-white py-2.5 text-sm font-bold text-bark shadow-[3px_3px_0_var(--color-bark)] transition-[box-shadow,color] hover:bg-white hover:text-autumn hover:shadow-[0_0_0_var(--color-bark)]"
+          className="mt-4 h-auto w-full gap-1.5 rounded-full border-2 border-bark bg-white py-2.5 text-sm font-bold text-bark transition-colors hover:bg-white hover:text-autumn"
         >
           자세히 보기
           <ArrowRight aria-hidden="true" className="size-4" />

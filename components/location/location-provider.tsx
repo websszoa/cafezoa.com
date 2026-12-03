@@ -33,7 +33,7 @@ type LocationContextValue = {
   status: LocationStatus;
   // "내 위치 확인하기": 저장된 위치가 없으면 안내 팝업을 열고, 있으면 위치를 새로 확인한다.
   checkLocation: () => void;
-  // 안내 팝업 열기 (예: 위치 없이 "가까운 순"을 고른 경우)
+  // 안내 팝업 열기 (예: 위치 없이 "가까운 카페 보기"를 고른 경우)
   openDialog: () => void;
 };
 

@@ -28,8 +28,8 @@ const locationNotices = [
   },
   {
     icon: ArrowDownWideNarrow,
-    title: "가까운 순 정렬",
-    text: "지도 페이지 목록을 '가까운 순'으로 정렬해 가까운 카페부터 볼 수 있어요.",
+    title: "가까운 카페 보기",
+    text: "지도 페이지에서 '가까운 카페 보기'를 골라 가까운 카페부터 볼 수 있어요.",
   },
   {
     icon: Navigation,
