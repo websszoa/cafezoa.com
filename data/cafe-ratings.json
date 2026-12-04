@@ -326,5 +326,23 @@
       "naver": [3.86, 13515],
       "google": [3.8, 1386]
     }
+  },
+  "odin-pohang": {
+    "2026-12": {
+      "naver": [4.87, 10336],
+      "google": [4.5, 525]
+    }
+  },
+  "floating-flow-chuncheon": {
+    "2026-12": {
+      "naver": [4.77, 1804],
+      "google": [4.5, 50]
+    }
+  },
+  "anarkh-uijeongbu": {
+    "2026-12": {
+      "naver": [4.75, 10358],
+      "google": [4.2, 565]
+    }
   }
 }
