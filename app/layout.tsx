@@ -6,7 +6,6 @@ import { Toaster } from "sonner";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { LocationProvider } from "@/components/location/location-provider";
 import { PageFloat } from "@/components/page/page-float";
-import { PageSplash } from "@/components/page/page-splash";
 import { DialogWelcome } from "@/components/dialog/dialog-welcome";
 import { AuthLoginToast } from "@/components/auth/auth-login-toast";
 
@@ -59,7 +58,8 @@ const nanumSquareNeo = localFont({
   ],
   variable: "--nanum-square-neo",
   display: "swap",
-  preload: true,
+  // 한글 폰트는 굵기마다 100KB가 넘어 미리 받지 않는다. 화면에 쓰인 굵기만 그때 받는다.
+  preload: false,
   fallback: ["Arial", "sans-serif"],
 });
 
@@ -83,7 +83,8 @@ const paperlogy = localFont({
   ],
   variable: "--paperlogy",
   display: "swap",
-  preload: true,
+  // 한글 폰트는 굵기마다 100KB가 넘어 미리 받지 않는다. 화면에 쓰인 굵기만 그때 받는다.
+  preload: false,
   fallback: ["Arial", "sans-serif"],
 });
 
@@ -100,7 +101,8 @@ const pappin = Poppins({
   weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--pappin",
   display: "swap",
-  preload: true,
+  // 한글 폰트는 굵기마다 100KB가 넘어 미리 받지 않는다. 화면에 쓰인 굵기만 그때 받는다.
+  preload: false,
   fallback: ["Arial", "sans-serif"],
 });
 
@@ -188,6 +190,16 @@ const websiteJsonLd = {
   inLanguage: "ko-KR",
   sameAs: [APP_INSTAGRAM_URL, APP_THREADS_URL],
   copyrightNotice: APP_COPYRIGHT,
+  // 운영 주체와 로고. 검색 결과의 사이트 이름·로고 표시에 쓰인다.
+  publisher: {
+    "@type": "Organization",
+    "@id": `${APP_SITE_URL}/#organization`,
+    name: APP_NAME,
+    alternateName: APP_ENG_NAME,
+    url: APP_SITE_URL,
+    logo: `${APP_IMAGE_BASE_URL}icons/icon192.png`,
+    sameAs: [APP_INSTAGRAM_URL, APP_THREADS_URL],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -215,7 +227,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <PageSplash />
         <LocationProvider>
           {children}
           <PageFloat />

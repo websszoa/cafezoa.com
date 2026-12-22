@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { APP_SITE_URL } from "@/lib/constants";
 import { getCafeGallery, getImageUrl } from "@/lib/images";
 import { getLastRatedDate } from "@/lib/ratings";
+import { getRegionCollections, getTypeCollections } from "@/lib/collections";
 
 import cafeDetails from "@/data/cafe-details.json";
 
@@ -9,7 +10,14 @@ import cafeDetails from "@/data/cafe-details.json";
 const cafeListRoutes = ["", "/map", "/card", "/list", "/gallery"];
 
 // 소개·정책 페이지. 실제 수정일을 알 수 없으므로 lastmod를 넣지 않는다. (틀린 날짜보다 없는 편이 낫다)
-const staticRoutes = ["/about", "/support", "/policy", "/terms", "/privacy"];
+const staticRoutes = [
+  "/taste",
+  "/about",
+  "/support",
+  "/policy",
+  "/terms",
+  "/privacy",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 상세 정보가 있는 카페의 상세 페이지 (/cafe/{slug})
@@ -31,9 +39,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${APP_SITE_URL}${route}`,
     lastModified: latestCafeDate,
   }));
+  // 지역별·유형별 모음 페이지. 들어 있는 카페 중 가장 최근 평점 수정일을 쓴다.
+  const collectionPages = [
+    ...getRegionCollections(),
+    ...getTypeCollections(),
+  ].map((collection) => ({
+    url: `${APP_SITE_URL}${collection.path}`,
+    lastModified: collection.cafes
+      .map((cafe) => getLastRatedDate(cafe.slug))
+      .filter((date): date is string => !!date)
+      .sort()
+      .at(-1),
+  }));
   const otherPages = staticRoutes.map((route) => ({
     url: `${APP_SITE_URL}${route}`,
   }));
 
-  return [...listPages, ...otherPages, ...cafePages];
+  return [...listPages, ...collectionPages, ...otherPages, ...cafePages];
 }

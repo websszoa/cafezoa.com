@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { PageDetail } from "@/components/page/page-detail";
 import { PageFooter } from "@/components/page/page-footer";
 import { APP_NAME } from "@/lib/constants";
@@ -59,24 +58,17 @@ export async function generateMetadata({
   };
 }
 
-export default function CafeDetail({ params }: PageProps<"/cafe/[slug]">) {
-  return (
-    <>
-      <Suspense
-        fallback={<div className="min-h-[52vh] bg-bark" aria-hidden="true" />}
-      >
-        <CafeDetailContent params={params} />
-      </Suspense>
-      <PageFooter />
-    </>
-  );
-}
-
-async function CafeDetailContent({
+// params는 Suspense 밖에서 읽는다. (미리 만든 페이지의 본문이 숨김 영역 없이 HTML에 들어가게)
+export default async function CafeDetail({
   params,
-}: Pick<PageProps<"/cafe/[slug]">, "params">) {
+}: PageProps<"/cafe/[slug]">) {
   const { slug } = await params;
   if (!getCafe(slug)) notFound();
 
-  return <PageDetail slug={slug} />;
+  return (
+    <>
+      <PageDetail slug={slug} />
+      <PageFooter />
+    </>
+  );
 }

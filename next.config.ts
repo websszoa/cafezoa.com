@@ -28,7 +28,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
-  partialPrefetching: true,
+  // 상세·지역·유형 페이지의 본문을 숨김 영역(hidden) 없이 HTML에 바로 넣기 위해 끈다.
+  // 켜 두면 params를 <Suspense> 안에서 읽어야 해서, JS를 실행하지 않는 AI 크롤러가 본문을 숨김 콘텐츠로 본다.
+  partialPrefetching: false,
   turbopack: {
     rules: {
       "*.css": {

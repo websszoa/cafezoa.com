@@ -12,7 +12,17 @@ import {
   getCafeRegion,
   getCafeTypeLabel,
 } from "@/lib/utils";
-import { getLatestRating, type LatestRating } from "@/lib/ratings";
+import {
+  getLastRatedDate,
+  getLatestRating,
+  type LatestRating,
+} from "@/lib/ratings";
+import {
+  getCafeRegionCollection,
+  getTypeSlug,
+  isParkingAvailable,
+  isPetAllowed,
+} from "@/lib/collections";
 import {
   getCafeCoverUrl,
   getCafeGallery,
@@ -121,8 +131,15 @@ const SCHEMA_DAYS: Record<string, string> = {
 
 // 검색엔진용 구조화 데이터(JSON-LD). 카페 정보(CafeOrCoffeeShop)와 브레드크럼(BreadcrumbList).
 // 네이버·구글 평점은 다른 사이트의 평점이라 구글 가이드라인상 aggregateRating으로 넣지 않는다.
-function getCafeJsonLd(cafe: Cafe, detail: CafeDetail, gallery: CafePhoto[]) {
+function getCafeJsonLd(
+  cafe: Cafe,
+  detail: CafeDetail,
+  gallery: CafePhoto[],
+  faqs: Faq[],
+  updatedMonth: string | undefined,
+) {
   const url = `${APP_SITE_URL}/cafe/${cafe.slug}`;
+  const region = getCafeRegionCollection(cafe.location.address);
   const { phone, website, instagram } = detail.media;
 
   // "09:30 ~ 21:30" 형식만 변환하고, "휴무"나 아직 정해지지 않은 시간(null, 오픈 예정 카페)은 건너뛴다.
@@ -181,7 +198,51 @@ function getCafeJsonLd(cafe: Cafe, detail: CafeDetail, gallery: CafePhoto[]) {
       ...(openingHours.length > 0 && {
         openingHoursSpecification: openingHours,
       }),
+      hasMap: `https://map.naver.com/p/search/${encodeURIComponent(cafe.name)}`,
+      // 주차·반려동물·아이 동반 여부. 정보가 있는 항목만 넣는다.
+      amenityFeature: [
+        detail.parking?.length && {
+          "@type": "LocationFeatureSpecification",
+          name: "주차",
+          value: isParkingAvailable(detail.parking),
+        },
+        detail.pet?.length && {
+          "@type": "LocationFeatureSpecification",
+          name: "반려동물 동반",
+          value: isPetAllowed(detail.pet),
+        },
+        detail.children?.length && {
+          "@type": "LocationFeatureSpecification",
+          name: "아이 동반",
+          value: !detail.children.some((item) => item.includes("노키즈")),
+        },
+      ].filter(Boolean),
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}#page`,
+      url,
+      name: `${cafe.name} - 영업시간·주차·가격·후기`,
+      inLanguage: "ko-KR",
+      about: { "@id": `${url}#cafe` },
+      // 평점·후기를 마지막으로 확인한 달 (YYYY-MM → 그달 1일)
+      ...(updatedMonth && { dateModified: `${updatedMonth}-01` }),
+    },
+    // 화면의 "자주 묻는 질문"과 같은 내용
+    ...(faqs.length > 0
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -192,16 +253,91 @@ function getCafeJsonLd(cafe: Cafe, detail: CafeDetail, gallery: CafePhoto[]) {
           name: APP_NAME,
           item: APP_SITE_URL,
         },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "카페 목록",
-          item: `${APP_SITE_URL}/list`,
-        },
+        region
+          ? {
+              "@type": "ListItem",
+              position: 2,
+              name: `${region.name} 카페`,
+              item: `${APP_SITE_URL}${region.path}`,
+            }
+          : {
+              "@type": "ListItem",
+              position: 2,
+              name: "카페 목록",
+              item: `${APP_SITE_URL}/list`,
+            },
         { "@type": "ListItem", position: 3, name: cafe.name, item: url },
       ],
     },
   ];
+}
+
+type Faq = { question: string; answer: string };
+
+// 영업시간 요약. 모든 요일이 같으면 "매일 10:00 ~ 21:00", 아니면 요일별로 적는다.
+function summarizeHours(hours: Record<string, string | null>) {
+  const entries = Object.entries(hours).filter(
+    (entry): entry is [string, string] => !!entry[1],
+  );
+  if (entries.length === 0) return null;
+  const values = new Set(entries.map(([, time]) => time));
+  if (values.size === 1 && entries.length === 7) return `매일 ${entries[0][1]}`;
+  return entries.map(([day, time]) => `${day} ${time}`).join(", ");
+}
+
+// 상세 정보로 만드는 "자주 묻는 질문". 정보가 있는 질문만 넣는다.
+// 검색엔진·AI 검색이 "OO카페 주차 돼?" 같은 질문에 그대로 답을 가져갈 수 있게 짧은 문장으로 쓴다.
+function getCafeFaqs(cafe: Cafe, detail: CafeDetail): Faq[] {
+  const faqs: Faq[] = [];
+  const join = (items?: string[]) => (items ?? []).join(", ");
+  const name = cafe.name;
+
+  const hours = summarizeHours(detail.business?.hours ?? {});
+  if (hours) {
+    const closed = detail.business?.closed_days;
+    faqs.push({
+      question: `${name} 영업시간과 휴무일은 어떻게 되나요?`,
+      answer: `영업시간은 ${hours}입니다.${closed ? ` 휴무일은 ${closed}입니다.` : ""}`,
+    });
+  }
+  if (detail.parking?.length) {
+    faqs.push({
+      question: `${name}에 주차할 수 있나요?`,
+      answer: isParkingAvailable(detail.parking)
+        ? `네, 주차할 수 있습니다. (${join(detail.parking)})`
+        : `전용 주차는 어렵습니다. (${join(detail.parking)})`,
+    });
+  }
+  if (detail.pet?.length) {
+    faqs.push({
+      question: `${name}에 반려동물을 데려갈 수 있나요?`,
+      answer: isPetAllowed(detail.pet)
+        ? `네, 반려동물과 함께 갈 수 있습니다. (${join(detail.pet)})`
+        : `아니요, 반려동물 동반은 어렵습니다. (${join(detail.pet)})`,
+    });
+  }
+  if (detail.children?.length) {
+    faqs.push({
+      question: `${name}에 아이와 함께 가도 되나요?`,
+      answer: detail.children.some((item) => item.includes("노키즈"))
+        ? `노키즈존으로 운영합니다. (${join(detail.children)})`
+        : `네, 아이와 함께 갈 수 있습니다. (${join(detail.children)})`,
+    });
+  }
+  const americano = detail.price?.["아메리카노"];
+  if (typeof americano === "number") {
+    faqs.push({
+      question: `${name} 아메리카노 가격은 얼마인가요?`,
+      answer: `아메리카노는 ${americano.toLocaleString()}원입니다.`,
+    });
+  }
+  if (detail.study?.length) {
+    faqs.push({
+      question: `${name}에서 공부나 노트북 작업을 해도 되나요?`,
+      answer: `${join(detail.study)}.`,
+    });
+  }
+  return faqs;
 }
 
 // 주소의 두 번째 단어가 시·군·구면 돌려준다. (구조화 데이터의 addressLocality)
@@ -231,16 +367,22 @@ export function PageDetail({ slug }: { slug: string }) {
   const relatedCafes = getRelatedCafes(cafe);
   // 예) "파주 대형카페" — 이미지 대체 텍스트 등에 쓴다.
   const regionLabel = `${getCafeRegion(cafe.location.address)} ${getCafeTypeLabel(cafe.type[0])}`;
+  const region = getCafeRegionCollection(cafe.location.address);
+  const faqs = getCafeFaqs(cafe, detail);
+  // 평점·후기를 마지막으로 확인한 달 (YYYY-MM)
+  const updatedMonth = [getLastRatedDate(slug)?.slice(0, 7), review?.updated_at]
+    .filter((month): month is string => !!month)
+    .sort()
+    .at(-1);
 
   return (
     <main className="min-h-dvh bg-cream text-bark">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getCafeJsonLd(cafe, detail, gallery)).replace(
-            /</g,
-            "\\u003c",
-          ),
+          __html: JSON.stringify(
+            getCafeJsonLd(cafe, detail, gallery, faqs, updatedMonth),
+          ).replace(/</g, "\\u003c"),
         }}
       />
       <section className="relative isolate min-h-[52vh] overflow-hidden bg-bark text-white">
@@ -273,10 +415,10 @@ export function PageDetail({ slug }: { slug: string }) {
                 </li>
                 <li className="shrink-0">
                   <Link
-                    href="/list"
+                    href={region?.path ?? "/list"}
                     className="hover:text-white hover:underline underline-offset-3"
                   >
-                    카페 목록
+                    {region ? `${region.name} 카페` : "카페 목록"}
                   </Link>
                 </li>
                 <li aria-hidden="true" className="shrink-0">
@@ -320,14 +462,25 @@ export function PageDetail({ slug }: { slug: string }) {
                 {cafe.description}
               </p>
               <div className="mt-7 flex flex-wrap gap-2">
-                {cafe.type.map((type) => (
-                  <span
-                    key={type}
-                    className="rounded-full border-2 border-bark bg-leaf px-3 py-1.5 text-xs font-bold"
-                  >
-                    {type}
-                  </span>
-                ))}
+                {cafe.type.map((type) => {
+                  // 유형 모음 페이지가 있으면 그 페이지로 연결한다.
+                  const typeSlug = getTypeSlug(type);
+                  const className =
+                    "rounded-full border-2 border-bark bg-leaf px-3 py-1.5 text-xs font-bold";
+                  return typeSlug ? (
+                    <Link
+                      key={type}
+                      href={`/type/${typeSlug}`}
+                      className={cn(className, "hover:bg-leaf-dark")}
+                    >
+                      {type}
+                    </Link>
+                  ) : (
+                    <span key={type} className={className}>
+                      {type}
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
@@ -336,6 +489,14 @@ export function PageDetail({ slug }: { slug: string }) {
                 <RatingBox label="네이버" rating={naver} />
                 <RatingBox label="Google" rating={google} />
               </div>
+              {updatedMonth && (
+                <p className="mt-3 text-xs text-[#9c8578]">
+                  정보 업데이트{" "}
+                  <time dateTime={updatedMonth}>
+                    {updatedMonth.replace("-", "년 ")}월
+                  </time>
+                </p>
+              )}
               <div className="mt-6 space-y-3 border-t border-[#ead9ca] pt-5 text-sm">
                 {phone && (
                   <ContactLink href={`tel:${phone}`} icon={<Phone />}>
@@ -564,6 +725,20 @@ export function PageDetail({ slug }: { slug: string }) {
           </ul>
         </section>
       </div>
+
+      {faqs.length > 0 && (
+        <div className="mx-auto max-w-7xl px-5 py-2 pb-16 sm:px-8">
+          <SectionHeading eyebrow="FAQ">자주 묻는 질문</SectionHeading>
+          <ul className="mt-8 list-disc space-y-4 pl-3 text-sm leading-7 text-[#795f55] marker:text-autumn sm:text-[15px]">
+            {faqs.map(({ question, answer }) => (
+              <li key={question}>
+                <h3 className="block font-bold text-bark">{question}</h3>
+                <p>{answer}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="mx-auto max-w-7xl px-5 py-2 pb-20 sm:px-8">
         <SectionHeading eyebrow="Notice">카페조아 이용 안내</SectionHeading>

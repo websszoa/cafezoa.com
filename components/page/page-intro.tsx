@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import { APP_IMAGE_BASE_URL, APP_NAME, APP_SLOGAN } from "@/lib/constants";
 import { introLinks } from "@/lib/menu";
 import { AdminStats } from "@/components/admin/admin-stats";
+import { CollectionLinks } from "@/components/page/page-collection";
+import { getRegionCollections, getTypeCollections } from "@/lib/collections";
+
+import cafeDetails from "@/data/cafe-details.json";
 
 import { GoogleLoginButton } from "@/components/auth/auth-button-google";
 import { KakaoLoginButton } from "@/components/auth/auth-button-kakao";
@@ -58,7 +62,7 @@ export function PageIntro() {
           Cafe curation guide
         </p>
         <h1 className="font-pappin mt-6 text-[clamp(3.5rem,16vw,8.25rem)] leading-[0.84] font-bold -tracking-widest uppercase [text-shadow:5px_5px_0_var(--color-autumn-dark)] sm:mt-8">
-          <span className="sr-only">{`${APP_NAME} | ${APP_SLOGAN}`}</span>
+          <span className="sr-only">{`${APP_NAME} | ${APP_SLOGAN} `}</span>
           <span aria-hidden="true">
             <span className="text-leaf">cafe</span>
             <span>zoa</span>
@@ -110,6 +114,33 @@ export function PageIntro() {
             />
           </div>
         </div>
+      </section>
+
+      {/* 첫 화면 아래 소개 글과 지역·테마별 모음 링크.
+          검색엔진·AI 검색이 사이트가 무엇을 다루는지 이해하고, 모음 페이지로 따라 들어가게 한다. */}
+      <section
+        aria-labelledby="intro-about"
+        className="relative z-10 mx-auto w-full max-w-4xl px-5 pt-20 pb-24 sm:pt-28"
+      >
+        <h2
+          id="intro-about"
+          className="font-paperlogy text-3xl font-semibold sm:text-4xl"
+        >
+          카페조아는 이런 곳이에요
+        </h2>
+        <p className="mt-5 text-sm leading-7 break-keep text-white/90 sm:text-base sm:leading-8">
+          {`카페조아는 전국의 대형 카페, 오션뷰 카페, 식물원 카페 등 ${Object.keys(cafeDetails).length}곳을 직접 정리한 카페 탐방 가이드입니다. 카페마다 영업시간과 휴무일, 주차, 반려동물·아이 동반, 대표 메뉴 가격, 네이버·구글 평점과 방문자 후기 요약을 한 페이지에서 확인할 수 있어요. 지도에서 내 주변 카페를 찾거나, 아래에서 지역과 테마별로 골라 보세요.`}
+        </p>
+        <CollectionLinks
+          title="지역별 카페"
+          items={getRegionCollections()}
+          className="mt-12"
+        />
+        <CollectionLinks
+          title="테마별 카페"
+          items={getTypeCollections()}
+          className="mt-10"
+        />
       </section>
     </main>
   );
